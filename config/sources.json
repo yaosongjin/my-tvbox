@@ -1,4 +1,5 @@
 {
+  "spider": "https://xiuxiu-pro-new.meitudata.com/posters/b8dd1a2814d9e09181f679d3ef09eb6e.jpg;md5;fa149671d3bfb3a718b98c77f47cef45",
   "candidates": [
     {"name": "小肥羊的点播台", "key": "sbe0af2", "api": "https://caiji.mgzyapi.com/api.php/provide/vod/", "searchable": 0, "title": true},
     {"name": "芒果资源", "key": "sbe0afm", "api": "https://caiji.mgzyapi.com/api.php/provide/vod/", "searchable": 1},
@@ -7,6 +8,7 @@
     {"name": "金鹰点播", "key": "s1e40a5", "api": "https://jinyingzy.com/api.php/provide/vod/"},
     {"name": "魔都资源", "key": "s117646", "api": "https://www.mdzyapi.com/api.php/provide/vod/"},
     {"name": "豪华资源", "key": "s7cfc5d", "api": "https://hhzyapi.com/api.php/provide/vod/"},
-    {"name": "360资源", "key": "sbd3301", "api": "https://360zy.com/api.php/provide/vod/"}
+    {"name": "360资源", "key": "sbd3301", "api": "https://360zy.com/api.php/provide/vod/"},
+    {"key": "奶酪", "name": "🧀奶酪┃秒播", "type": 3, "api": "csp_T4Guard", "searchable": 1, "quickSearch": 1, "changeable": 0, "ext": "rfOIzPkSUkANv6AT2prC8en3+Trbx4jq3i8iepe3AAlFJlcJ8nEyo7U0Zv5Ly99uvDeRbsAQwngm4DhwCew4GZ2NpO2FWja5GbiLw/2+VyOxmwVkfRMWv4r7F0yFFcgHZdBu8XhZS17qCOz4hFXmThTNJJ6r6izqIDiy35MRVt1r5SFVFYMtnUTQrp+ZBiYW36CCI5fykR7RtA1QQQjazGJoVUFvZT57WbmPsbmEq4PL3sG/d+4AaXHujcfaLgOj2edXRYrRLyZgRDXu5rPlrch5yOPchlAyQA15/MbFhVwQeGBiKp/Ol0PSYQ0L1LYiplgqx0aqcFWB3SSrfadD1ta+PdJhQi6Ns55eNKyCrQIerEX3CWe/XK76nWvQ56ODrocvbicwZNeFBEManAuunz1sNQ2DrzHETbmz4uIhIKURTSi2DzPpheVx1xMUpM0KdwYvDStMdYpN338GiDAa0ljQjoKl4a1pZL7G+94WHpgTaMYHOYBZQWdjR4LFZ8IbYaWLmbViXGQ0Q1467upx9DPMuiXhyvxJcKCd25sXD7kQb7RxdFMuy0DUzXHYRuD9"}
   ]
 }
