@@ -123,11 +123,35 @@ def make_key(api):
     return "s" + hashlib.md5(api.encode()).hexdigest()[:6]
 
 
+def spider_alive(spider):
+    """探活爬虫 jar：type:3 站的 api 是 csp_xxx 类名，不是 URL，没法用 alive()。
+    这些站能不能用全靠顶层 spider（一个 jar 包）驱动，所以只要 jar 能下载就算通。
+
+    spider 形如 "url;md5;<md5值>"，取分号前的 url 请求，期望 HTTP 200 且
+    Content-Type 是 zip/octet-stream（jar 本质是 zip）。失败就返回 False，
+    type:3 站当天不写进配置，和 type:1 "通了才显示" 的规则一致。
+    """
+    url = spider.split(";")[0]
+    if not url.startswith("http"):
+        return False, url
+    try:
+        r = requests.get(url, timeout=TIMEOUT, headers=HEADERS)
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        ok = r.status_code == 200 and len(r.content) > 1000 and (
+            "zip" in ctype or "octet" in ctype or r.content[:2] == b"PK")
+        return ok, url
+    except Exception as e:
+        log(f"  spider probe fail {url}: {e}")
+        return False, url
+
+
 def main():
     log("[启动] update_vod.py")
     try:
         with open(SRC, encoding="utf-8") as f:
-            cands = json.load(f).get("candidates", [])
+            doc = json.load(f)
+        cands = doc.get("candidates", [])
+        spider = doc.get("spider", "") or ""
     except Exception as e:
         log(f"[致命] 读不了 {SRC}: {e}")
         return
@@ -153,8 +177,11 @@ def main():
     cands = uniq
     log(f"[候选] {len(cands)} 个站名 / {len({c['api'] for c in cands})} 个 api")
 
-    # 同一个 api 只探一次（它可能挂了多个站名），结果按 api 复用
-    apis = list(dict.fromkeys(c["api"] for c in cands))
+    # type:1 站：同一个 api 只探一次（它可能挂了多个站名），结果按 api 复用。
+    # type:3 站：api 是 csp_xxx 类名不是 URL，不能 HTTP 探活，稍后按 spider 判定。
+    apis = list(dict.fromkeys(
+        c["api"] for c in cands
+        if str(c.get("type", 1)) == "1" and str(c["api"]).startswith("http")))
 
     def probe(api):
         try:
@@ -165,6 +192,12 @@ def main():
 
     with cf.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         ok_map = dict(ex.map(probe, apis))
+
+    # 有 type:3 站时探一次 spider jar；jar 通，爬虫站才算可用。
+    spider_ok = False
+    if spider and any(str(c.get("type", 1)) == "3" for c in cands):
+        spider_ok, spider_url = spider_alive(spider)
+        log(f"[spider] {'OK' if spider_ok else 'FAIL'} {spider_url.split(';')[0]}")
 
     # 标题站兜底（2026-11-25 用户两次纠正后定的方案）。
     #
@@ -183,11 +216,17 @@ def main():
 
     sites = []
     for c in cands:
-        ok, probe_url = ok_map.get(c["api"], (False, None))
-        api = c["api"]
-        if not ok and c.get("title") and fallback_api:
-            log(f"TITLE {c.get('name')} 自己的接口未通，借用 {fallback_api} 保住首页标题")
-            api, probe_url, ok = fallback_api, f"{fallback_api} (借用)", True
+        is_spider = str(c.get("type", 1)) == "3"
+        if is_spider:
+            # type:3 靠 spider jar 驱动，api 是类名不能 HTTP 探活。
+            ok, probe_url = spider_ok, f"spider/{c['api']}"
+            api = c["api"]
+        else:
+            ok, probe_url = ok_map.get(c["api"], (False, None))
+            api = c["api"]
+            if not ok and c.get("title") and fallback_api:
+                log(f"TITLE {c.get('name')} 自己的接口未通，借用 {fallback_api} 保住首页标题")
+                api, probe_url, ok = fallback_api, f"{fallback_api} (借用)", True
         # 通不了就不写进配置（用户 2026-11-25 明确）：
         #   "不通的时候就不该显示，通了再显示就行"
         # 所以这里没有 keep 之类的豁免 —— 探不通的站当天就从搜索页消失，
@@ -200,10 +239,10 @@ def main():
         # 否则后一个会把前一个覆盖掉。
         # 注意用 c["api"] 而不是 api 算 key：借用兜底时 api 会变，key 不能跟着变，
         # 否则 APP 里这个站的收藏/历史会失效。
-        sites.append({
+        site = {
             "key": c.get("key") or make_key(c["api"] + "|" + name),
             "name": name,
-            "type": 1,
+            "type": c.get("type", 1),
             "api": api,
             # searchable=0：这个站只做首页数据源，不参与聚合搜索。
             # 用户 2026-11-25 要求"首页左上角仍显示小肥羊的点播台，但搜索页
@@ -211,7 +250,13 @@ def main():
             # 搜索页的站点列表里消失。
             "searchable": int(c.get("searchable", 1)),
             "filterable": int(c.get("filterable", 1)),
-        })
+        }
+        if is_spider:
+            # type:3 站靠 ext 里的加密串告诉爬虫去哪抓，必须原样带给影视仓。
+            for field in ("ext", "quickSearch", "changeable", "playerType", "style", "timeout"):
+                if field in c:
+                    site[field] = c[field]
+        sites.append(site)
         log(f"OK   {name}  ({probe_url})")
 
     try:
@@ -230,6 +275,13 @@ def main():
     cfg.setdefault("key", "my-tvbox")
     cfg.setdefault("name", "我的影视仓")
     cfg["sites"] = sites
+    # 顶层 spider 驱动所有 type:3 爬虫站（含弹幕）。只有 jar 探通时才写，
+    # 与"通了才显示"一致；jar 挂了就清掉，不留一个指向死 jar 的字段。
+    if spider and spider_ok:
+        cfg["spider"] = spider
+        log(f"[spider] 已写入顶层 spider")
+    else:
+        cfg.pop("spider", None)
     if LIVES_URL:
         live = {"name": LIVES_NAME, "type": 0, "url": LIVES_URL, "playerType": 1}
         if LIVES_EPG:
