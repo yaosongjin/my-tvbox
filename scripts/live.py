@@ -390,6 +390,26 @@ TEST_HOSTS = (
 #   3. 提交后 CI 自动生效。不用管测活，也不用改别的地方。
 # 注意：一条地址只认一个台名；发现串台就删掉对应行。
 BROWSER_OK_SOURCES = (
+    # —— 上研高清源 shangyan-livod-cdn.cmsrict.com：CCTV1~17 高清 HQ，2026-12-19 逐条验过 ——
+    # 用户实测：这批是高清、流畅；gaoyitv 那批虽流畅但是标清。所以高清排在最前面，
+    # 每个台默认第 1 条 = 高清，gaoyitv 标清退到第 2 条作备份。
+    ("CCTV1",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8"),
+    ("CCTV2",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8"),
+    ("CCTV3",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8"),
+    ("CCTV4",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8"),
+    ("CCTV5",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8"),
+    ("CCTV6",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8"),
+    ("CCTV7",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8"),
+    ("CCTV8",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8"),
+    ("CCTV9",  "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8"),
+    ("CCTV10", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8"),
+    ("CCTV11", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8"),
+    ("CCTV12", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8"),
+    ("CCTV13", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8"),
+    ("CCTV14", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8"),
+    ("CCTV15", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8"),
+    ("CCTV16", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-16-HQ/G_CCTV-16-HQ.m3u8"),
+    ("CCTV17", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8"),
     # —— gaoyitv.6600.org：四川电信，一套编号 0001~0016 = CCTV1~16，2026-12-19 逐条验过 ——
     ("CCTV1",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0001_1.m3u8"),
     ("CCTV2",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0002_1.m3u8"),
