@@ -107,12 +107,12 @@ CCTV17,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ
 CCTV17,http://222.169.85.8:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV17,http://39.134.65.106/PLTV/88888888/224/3221225708/1.m3u8
 CCTV17,http://39.135.135.88/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225765/index.m3u8
+CCTV17,https://play.kankanlive.com/live/1698423272597921.m3u8
 CCTV17,http://198.204.228.26/live/cctv17hd.m3u8
-CCTV17,http://192.151.150.154/live/cctv17hd.m3u8
-CCTV4K,http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8
 CCTV4K,http://192.151.150.154/live/cctv4k.m3u8
 CCTV4K,http://47.97.252.137:8088/daili/cctv4k.m3u8?line=0
 CCTV4K,http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub
+CCTV4K,http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8
 CCTV4K,http://www.tszhgjj.cn:7000/rtp/239.253.93.134:6631
 CCTV8K,http://192.151.150.154/live/cctv8k.m3u8
 CCTV8K,http://47.97.252.137:8088/tvlive/cctv8k.m3u8?node=4
@@ -240,8 +240,8 @@ CCTV高尔夫网球,http://47.97.252.137:8088/daili/gefwq.m3u8?line=0
 山东教育卫视,http://39.134.65.79/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225655/index.m3u8
 山西卫视,http://gaoyitv.6600.org:9901/tsfile/live/0118_1.m3u8
 山西卫视,http://112.27.235.94:8000/hls/45/index.m3u8
-山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 山西卫视,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8
+山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 山西卫视,http://198.204.228.26/live/sxwshd.m3u8
 山西卫视,http://192.151.150.154/live/sxwshd.m3u8
 广东卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8
@@ -259,7 +259,6 @@ CCTV高尔夫网球,http://47.97.252.137:8088/daili/gefwq.m3u8?line=0
 康巴卫视,http://39.134.65.65/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225660/index.m3u8
 延边卫视,http://39.135.133.159/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226516/index.m3u8
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
-延边卫视,http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
 延边卫视,http://120.76.248.139/live/bfgd/4200000117.m3u8
 延边卫视,http://42.86.210.26:9901/tsfile/live/1013_1.m3u8?key=txiptv&playlive=1&authid=0
 新疆卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XINJIANG/G_XINJIANG.m3u8
@@ -403,10 +402,10 @@ CCTV高尔夫网球,http://47.97.252.137:8088/daili/gefwq.m3u8?line=0
 007大破量子危机,https://vip1.lz-cdn6.com/20220920/28035_8dc6f598/index.m3u8
 007幽灵党,https://vip1.lz-cdn6.com/20220920/28040_76c03409/index.m3u8
 007无暇赴死,https://vip1.lz-cdn6.com/20220915/27792_6db8bec4/index.m3u8
+24H唐朝诡实录1234,https://live.ottiptv.cc/yy/1353913646
 24H地下交通站全,https://live.ottiptv.cc/yy/37880083
 24小时城市联赛轮播台,http://119.185.70.185:1234/915512915
 36总局：势不两立,https://v.lzcdn25.com/20250301/31_90e2ce85/index.m3u8
-3D轻语来放松,https://live.ottiptv.cc/yy/1382750627
 83射雕英雄传,https://live.ottiptv.cc/yy/1354210357
 AMC电影,http://122.117.71.103:8559/http/61.222.53.250:8092/upload/115/AMC_TS-1111_1.m3u8
 AMC音乐,https://AMChls.wns.live/hls/stream.m3u8
@@ -434,7 +433,6 @@ TVBS新闻台,http://61.221.215.25:8800/hls/9/index.m3u8
 TVBS欢乐台,http://litv.zapi.us.kg/?id=4gtv-4gtv068
 TVB娱乐新闻台,https://cdn.qd.je/163189.php?id=ylxw
 TVB星河,https://cdn.qd.je/163189.php?id=tvbxh
-YY果国际电影频道,https://live.ottiptv.cc/yy/1382627144
 YY用户,https://live.ottiptv.cc/yy/1382736807
 iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 《东北小品》,https://live.ottiptv.cc/yy/29600150
@@ -467,7 +465,6 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 与凤行,https://live.metshop.top/huya/26355866
 世界地理,http://www.lizhinas.top:1009/rtp/239.252.219.93:5140
 东丰,http://stream5.jlntv.cn/df/sd/live.m3u8?zjild
-东北小品王,https://live.ottiptv.cc/yy/34313906
 东北热剧,http://39.134.65.175/PLTV/88888888/224/3221225679/1.m3u8
 东方影视,http://111.22.153.159:35455/itv/5000000010000032212.m3u8?cdn=bestzb
 东方财经,http://111.22.153.159:35455/itv/5000000007000010003.m3u8?cdn=bestzb
@@ -487,6 +484,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 中国味道第4季美食纪录片,https://live.ottiptv.cc/yy/1382736845
 中国天气,http://hls.weathertv.cn/tslslive/qCFIfHB/hls/live_sd.m3u8
 中国教育3,http://192.151.150.154/live/cetv3.m3u8
+中国蓝新闻,http://ali-m-l.cztv.com/channels/lantian/channel009/1080p.m3u8
 中天亚洲台,http://livetv.skycf.eu.org/live.m3u8?c=3
 中天娱乐,https://gdfire2.67890123.cn:8088/live/ztxw201.m3u8
 中天新闻,https://v.hystudio.cn:8088/live/yifatv-ztxw0.m3u8
@@ -498,6 +496,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 丹尼尔斯洛斯烧脑谜题,https://live.ottiptv.cc/yy/1354936199
 为妈妈点赞,https://live.ottiptv.cc/yy/1382745098
 举起手来惊险抗日,https://live.ottiptv.cc/yy/1382736877
+之江纪录,https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8
 乌兰察布新闻综合,https://livestream-bt.nmtv.cn/nmtv/2354general.m3u8?txSecret=cf5f71d0000862b18f5813607b3dfd5b&txTime=771E8800
 乌龙闯情关,https://live.metshop.top/huya/26355767
 乐乐陪看,https://live.ottiptv.cc/yy/1352946111
@@ -750,6 +749,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 嗜血巨狼突袭人类,https://live.ottiptv.cc/yy/1382735560
 嘉佳卡通,http://192.151.150.154/live/gdjjkt.m3u8
 嘉兴新闻综合,http://tvfile.jyrmt.cn:80/nmip-media/channellive/channel104452/playlist.m3u8
+嘉峪关综合,http://play.kankanlive.com/live/1720583434627241.m3u8
 嘻嘻熙熙,https://live.ottiptv.cc/yy/1382735585
 四川乡村,http://wouu.net:9977/udp/239.93.0.52:5140
 四川妇女儿童,http://wouu.net:9977/udp/239.93.0.219:5140
@@ -900,7 +900,6 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 常熟民生,http://3gvod.zjgonline.com.cn:1935/live/_definst_/shehuishenghuo_app/chunklist.m3u8
 平泉综合,https://jwcdnqx.hebyun.com.cn/live/pqzh/1500k/tzwj_video.m3u8
 平湖新闻综合,http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8?zzhed
-平遥新闻综合,https://tntgjhjb.live.sxmty.com/live/hls/3a4585ac11ec4e1bb07b419101b370c3/baf63e2b313440c2a25d7859f9b73b05-1.m3u8?zshanxd
 年代新闻,http://198.16.100.186:8278/niandainews_twn/playlist.m3u8?tid=MBCB9184423891844238&ct=19249&tsum=ac0331d98099429b19c53fe6d20972ec
 广东体育,http://cdn2.163189.xyz/live/gdty/stream.m3u8
 广东公共,http://218.13.14.6:60050/tsfile/live/1020_1.m3u8
@@ -936,6 +935,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 异地演出，炸场奇遇,https://live.ottiptv.cc/yy/1382735561
 异类入侵高能反转,https://live.ottiptv.cc/yy/1354936217
 张国荣与周润发的兄弟情,https://live.ottiptv.cc/yy/1354930961
+张掖新闻综合,https://play.kankanlive.com/live/1720583434627241.m3u8
 弹幕天团下饭神剧,https://live.ottiptv.cc/yy/23512910
 强悍“杀猪婆”的励志人生,https://live.ottiptv.cc/yy/1354658062
 强森电影,https://live.metshop.top/huya/21059581
@@ -970,6 +970,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 成龙电影,https://live.metshop.top/huya/11342386
 成龙系列,https://live.ottiptv.cc/yy/1354888751
 我不是药神,https://vip.ffzy-play1.com/20221018/478_c3afed66/index.m3u8
+我是特种兵之利刃出鞘,https://live.metshop.top/yy/37999586
 我爱我家,https://live.ottiptv.cc/yy/1382735557
 我的体育老师,https://live.ottiptv.cc/yy/1382745169
 我的前半生,https://live.ottiptv.cc/yy/1382735564
@@ -1064,7 +1065,6 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 杀机四伏,https://live.ottiptv.cc/yy/1354936195
 李连杰功夫经典武侠,https://live.ottiptv.cc/yy/74613175
 李连杰电影,https://live.metshop.top/huya/11342390
-来呀,https://live.ottiptv.cc/yy/1457742040
 来宾综合,http://zb.gxlbamc.com:1935/live/lbzh.stream/playlist.m3u8
 来看修牛蹄,https://live.ottiptv.cc/yy/1382749887
 来自星星的你,https://live.ottiptv.cc/yy/1354930976
@@ -1192,6 +1192,20 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 流行古装剧知否知否应是绿肥红瘦,https://live.ottiptv.cc/yy/1354936134
 流金岁月经典港剧,https://live.ottiptv.cc/yy/1382736891
 济公,https://live.ottiptv.cc/yy/1355265814
+浙江休闲台,http://ali-m-l.cztv.com/channels/lantian/channel006/720p.m3u8
+浙江国际,https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8
+浙江少儿,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8
+浙江教科,http://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
+浙江教科影视,https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
+浙江教育,http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8
+浙江数码时代,http://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8
+浙江新闻,https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8?
+浙江民生,http://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
+浙江民生休闲,https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
+浙江经济,https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?
+浙江经济生活,http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8
+浙江钱江,https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?
+浙江钱江频道,http://ali-m-l.cztv.com/channels/lantian/channel02/1080p.m3u8
 海南广播电视总台少儿频道,http://119.185.70.185:1234/962067523
 海南广播电视总台文旅频道,http://119.185.70.185:1234/962067526
 海南广播电视总台社会与法频道,http://119.185.70.185:1234/962045223
@@ -1226,6 +1240,9 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 湖南教育,http://192.151.150.154/live/hnjy.m3u8
 湖南教育台,http://222.241.154.37:9901/tsfile/live/23027_1.m3u8
 湖南爱晚,http://p2.vzan.com/527645544/149039617847513156/live.m3u8
+湖州公共民生,http://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e
+湖州文化娱乐,http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887
+湖州新闻综合,http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865
 溏心风暴之家好月圆,https://live.ottiptv.cc/yy/1354888747
 溧水新闻综合,http://119.185.70.185:1234/639737327
 滦平新闻,http://jwplay.hebyun.com.cn/live/LPTV001/1500k/tzwj_video.m3u8
@@ -1483,6 +1500,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 衢江新闻综合,http://l.cztvcloud.com/channels/lantian/SXqujiang1/720p.m3u8?zzhed
 西安新闻,http://112.46.105.20:8009/hls/28/index.m3u8
 西安都市,http://112.46.105.20:8009/hls/29/index.m3u8
+西峰综合,https://play.kankanlive.com/live/1683944827526991.m3u8
 西游记,https://live.metshop.top/huya/26355861
 西游记2,https://live.metshop.top/huya/29465859
 西游记后传,https://live.metshop.top/yy/1353392400
@@ -1595,6 +1613,7 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 铁齿铜牙纪晓岚,https://live.metshop.top/huya/11342396
 铜梁综合,http://183.64.174.171:40123/ch1.m3u8?zzhongqd
 银河护卫队国外科幻巨作,https://live.ottiptv.cc/yy/1382736815
+镇江二套社会民生,http://zjtv-wshls.homecdn.com/live/2aa16.m3u8
 镇江新闻综合,http://cm-wshls.homecdn.com/live/2aa50.m3u8
 镇江新闻综合,http://119.185.70.185:1234/639731783
 长子综合,https://www.wxhcgbds.com:8081/channelTv/WXTV_1.m3u8?zshanxd
@@ -1669,7 +1688,6 @@ iNews新闻台,http://api.kkitv.itv888.vip:8080/streams/o0ey7z1y0y/index.m3u8
 鬼咬鬼,https://c1.rrcdnbf2.com/video/guiyaogui/HD%E5%9B%BD%E8%AF%AD/index.m3u8
 鬼妇2：村庄,https://v.lzcdn25.com/20250226/10_f3528ea8/index.m3u8
 鬼片喜剧动作港剧,https://live.ottiptv.cc/yy/1355269576
-鬼经典老片,https://live.ottiptv.cc/yy/1463783198
 魅力潇湘,http://[2409:8087:5e00:24::2d]:6610/000000001000/1/1000000001000006197/index.m3u8?channel-id=ystenlive&Contentid=1000000001000006197&livemode=1&stbId=YanG-1989
 魅力足球,http://111.22.153.159:35455/itv/5000000011000031207.m3u8?cdn=bestzb
 魔幻手机,https://live.ottiptv.cc/yy/1382735544
