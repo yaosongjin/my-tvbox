@@ -1,3 +1,6 @@
+我的资料
+
+
 # -*- coding: utf-8 -*-
 """
 live.py —— 生成影视仓 / TVBox 用的直播源（live.txt 主输出 + live.m3u 兼容）
@@ -302,6 +305,65 @@ BROWSER_OK_SOURCES = (
     ("河南卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0139_2.m3u8"),
     ("重庆卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0142_2.m3u8"),
     ("黑龙江卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0143_1.m3u8"),
+    # —— 地方台白名单：浙江广电 CZTV 系 56 条，2026-12-19 逐条实测有滚动切片 ——
+    # 这是实测下来唯一大面积可播的地方台源（其它聚合站 live.ottiptv.cc 等基本全死）。
+    # 台名来自上游列表，个别可能不够准确（如发现串台告诉我改名/拉黑）；地址均为官方源。
+("上虞新商都", "http://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8"),
+    ("上虞新闻综合", "http://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8"),
+    ("东阳影视生活", "http://l.cztvcloud.com/channels/lantian/SXdongyang1/720p.m3u8"),
+    ("中国蓝新闻", "http://ali-m-l.cztv.com/channels/lantian/channel009/1080p.m3u8"),
+    ("之江纪录", "http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8"),
+    ("云和新闻综合", "http://l.cztvcloud.com/channels/lantian/SXyunhe1/720p.m3u8"),
+    ("余姚姚江文化", "http://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8"),
+    ("余姚新闻综合", "http://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8"),
+    ("余杭未来E", "http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8"),
+    ("余杭综合", "http://l.cztvcloud.com/channels/lantian/SXyuhang1/720p.m3u8"),
+    ("兰溪新闻综合", "http://l.cztvcloud.com/channels/lantian/SXlanxi1/720p.m3u8"),
+    ("嵊州新闻综合", "http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8"),
+    ("嵊泗综合", "http://l.cztvcloud.com/channels/lantian/SXshengsi1/720p.m3u8"),
+    ("平湖新闻综合", "http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8"),
+    ("平湖民生休闲", "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8"),
+    ("庆元新闻综合", "http://l.cztvcloud.com/channels/lantian/SXqingyuan1/720p.m3u8"),
+    ("开化国家公园", "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8"),
+    ("开化新闻综合", "http://l.cztvcloud.com/channels/lantian/SXkaihua1/720p.m3u8"),
+    ("文成新闻综合", "http://l.cztvcloud.com/channels/lantian/SXwencheng1/720p.m3u8"),
+    ("新昌新闻综合", "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8"),
+    ("新昌生活", "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8"),
+    ("普陀电视台", "http://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"),
+    ("松阳综合", "http://l.cztvcloud.com/channels/lantian/SXsongyang1/720p.m3u8"),
+    ("武义新闻综合", "http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8"),
+    ("永嘉新闻综合", "http://l.cztvcloud.com/channels/lantian/SXyongjia1/720p.m3u8"),
+    ("洞头综合", "http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8"),
+    ("浙江休闲台", "http://ali-m-l.cztv.com/channels/lantian/channel006/720p.m3u8"),
+    ("浙江公共新闻", "http://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8"),
+    ("浙江国际", "http://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"),
+    ("浙江少儿", "http://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8"),
+    ("浙江教科", "http://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8"),
+    ("浙江教科影视", "http://ali-m-l.cztv.com/channels/lantian/channel04/1080p.m3u8"),
+    ("浙江教育", "http://ali-m-l.cztv.com/channels/lantian/channel04/720p.m3u8"),
+    ("浙江数码时代", "http://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8"),
+    ("浙江新闻", "http://ali-m-l.cztv.com/channels/lantian/channel07/720p.m3u8"),
+    ("浙江民生", "http://ali-m-l.cztv.com/channels/lantian/channel06/720p.m3u8"),
+    ("浙江民生休闲", "http://ali-vl.cztv.com/channels/lantian/channel006/360p.m3u8"),
+    ("浙江留学", "http://ali-vl.cztv.com/channels/lantian/channel009/360p.m3u8"),
+    ("浙江经济", "http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"),
+    ("浙江经济生活", "http://ali-m-l.cztv.com/channels/lantian/channel03/1080p.m3u8"),
+    ("浙江经视", "http://ali-m-l.cztv.com/channels/lantian/channel003/720p.m3u8"),
+    ("浙江遂昌", "http://l.cztvcloud.com/channels/lantian/SXsuichang1/720p.m3u8"),
+    ("浙江钱江都市", "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8"),
+    ("浙江钱江频道", "http://ali-m-l.cztv.com/channels/lantian/channel02/1080p.m3u8"),
+    ("缙云新闻综合", "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8"),
+    ("苍南新闻综合", "https://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8"),
+    ("萧山新闻综合", "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8"),
+    ("萧山生活", "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8"),
+    ("萧山综合", "http://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8"),
+    ("衢江新闻综合", "http://l.cztvcloud.com/channels/lantian/SXqujiang1/720p.m3u8"),
+    ("诸暨新闻综合", "http://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8"),
+    ("象山新闻综合", "http://l.cztvcloud.com/channels/lantian/SXxiangshan1/720p.m3u8"),
+    ("青田电视台", "http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8"),
+    ("龙泉新闻综合", "http://l.cztvcloud.com/channels/lantian/SXlongquan1/720p.m3u8"),
+    ("龙游新闻综合", "http://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8"),
+    ("龙游生活娱乐", "https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8"),
 )
 
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
@@ -461,10 +523,21 @@ _CCTV_OK = re.compile(r"^CCTV\d{1,2}(\+|PLUS)?(欧洲|美洲|亚洲|海外)?$")
 _JUNK_CH = re.compile(r"^((19|20)\d{2}|\d+$|测试|备用|直播源)")
 _CCTV_CN = re.compile(r"^CCTV[\u4e00-\u9fa5][\u4e00-\u9fa5&·]{1,9}$")
 
+# 影视剧/电影轮播、点播、聚合站塞进来的伪"频道"——不是电视台，点开多是循环播片或打不开。
+# 优化版新增：实测这类占了地方台 unverified 兜底的大头（"007之你死我活""24H唐朝诡实录"…）。
+_VOD_CH = re.compile(
+    r"(轮播|循环播|点播|剧场|影院|影院|电影|电视剧|连续剧|综艺合集|纪录片合集|"
+    r"动漫|动画|少儿动画|台球|棋牌|游戏|彩票|购物|电视购物|广告|宣传片|"
+    r"^\d+H|^\d+小时|^007|^\d{2,3}部|精选|合集|系列|第[一二三四五六七八九十\d]+季|"
+    r"全集|大结局|抢先看|花絮|预告|花絮|MV|MTV)"
+)
+
 
 def valid_ch(ch):
-    """挡掉假台名：挂 CCTV 前缀的境外台、以及"1995年"这类历年目录。"""
+    """挡掉假台名：挂 CCTV 前缀的境外台、历年目录、影视剧轮播/点播伪频道。"""
     if not ch or _JUNK_CH.match(ch):
+        return False
+    if _VOD_CH.search(ch):          # 影视剧轮播/购物/游戏等伪频道，不是真电视台
         return False
     if not ch.startswith("CCTV"):
         # 纯英文名基本是境外小转播站，清掉以把测活名额留给央视/卫视
@@ -1007,15 +1080,28 @@ def main():
 
     # 3.5) 注入浏览器实测源：放在台号校验之后，用户肉眼验证过的不能再被自动校验丢掉。
     n_bok = 0
+    # 记录已存在的 (ch, url) -> 条目，便于同 URL 去重时把上游那条"升级"为 browser_ok。
+    # （白名单 URL 常与上游条目完全相同，若只 append 再按 URL 去重，上游那条先进的会被
+    #  保留、白名单标记反而丢失 —— 地方台白名单曾因此有 44/56 条失效。）
+    _by_ch_url = {(e.get("ch"), e["url"]): e for e in entries}
     for nm, url in BROWSER_OK_SOURCES:
         ch = canon(nm)
         if not ch or not url:
             continue
-        entries.append({
-            "name": nm, "tvg_id": "", "logo": "", "url": url,
-            "trust": 1, "ch": ch, "ch_hint": 0,
-            "browser_ok": True, "state": "browser_ok", "bok_rank": n_bok,
-        })
+        exist = _by_ch_url.get((ch, url))
+        if exist is not None:
+            exist["browser_ok"] = True
+            exist["state"] = "browser_ok"
+            exist["bok_rank"] = n_bok
+            exist["trust"] = 1
+        else:
+            ent = {
+                "name": nm, "tvg_id": "", "logo": "", "url": url,
+                "trust": 1, "ch": ch, "ch_hint": 0,
+                "browser_ok": True, "state": "browser_ok", "bok_rank": n_bok,
+            }
+            entries.append(ent)
+            _by_ch_url[(ch, url)] = ent
         n_bok += 1
     log(f"[浏览器实测] 注入 {n_bok} 条用户验证能播的源（置顶、不参与境外测活）")
 
@@ -1027,6 +1113,18 @@ def main():
             d["logo"] = e["logo"]
         if e["url"] not in [c["url"] for c in d["cands"]]:
             d["cands"].append(e)
+
+    # 兜底：白名单 URL 可能在 entries 里出现多次（台号校验/去重后留下的那条未必是
+    # 注入时升级的那条）。这里按 URL 全局再认领一次，确保每条白名单源都带上 browser_ok、置顶。
+    _bok_url_rank = {}
+    for rank, (nm, url) in enumerate(BROWSER_OK_SOURCES):
+        _bok_url_rank.setdefault(url, rank)
+    for d in by_ch.values():
+        for c in d["cands"]:
+            if c["url"] in _bok_url_rank:
+                c["browser_ok"] = True
+                c["state"] = "browser_ok"
+                c["bok_rank"] = _bok_url_rank[c["url"]]
 
     for ch, d in by_ch.items():
         d["cands"].sort(key=score)
@@ -1108,16 +1206,14 @@ def main():
             ]
             cands = cands[:MAX_LINES_MAIN]
         else:
-            # 地方台：验证通过的照旧全收；境外模式下再补 1 条可信未验证源，
-            # 保证台在列表里（点开能播就用，不能播就是这一台当前无可用源）。
-            cands = [c for c in d["cands"] if c["state"] in ("live", "rawts")]
-            if OVERSEAS_CI:
-                unver_local = sorted(
-                    [c for c in d["cands"]
-                     if c["state"] == "unverified" and int(c.get("trust", 9)) <= TRUST_OK],
-                    key=score,
-                )
-                cands = cands + unver_local[:MAX_LINES_LOCAL_UNVERIFIED]
+            # 地方台只要能播的：验证通过的 (live/rawts) + 用户实测白名单 (browser_ok)。
+            # 优化点：删掉了原来"境外模式补 1 条 unverified 兜底"的逻辑——那批源在
+            # 境外测不通、电视上多半也打不开，正是"搜出来一堆但看不了"的元凶。
+            # 宁可少而准：留下的每一条都验证过能播。真正能播的浙江地方台已固化进白名单。
+            cands = [
+                c for c in d["cands"]
+                if c.get("browser_ok") or c["state"] in ("live", "rawts")
+            ]
         cands.sort(key=score)
         # 同一地址只留一次
         _seen, _uniq = set(), []
@@ -1268,3 +1364,7 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main() or 0)
+Ln 8, Col 1
+行 1363
+Python
+只读
