@@ -136,6 +136,13 @@ live.py —— 生成影视仓 / TVBox 用的直播源（live.txt 主输出 + li
        切片验证通过(live) > 裸TS > 未验证。PREFER 只在同档内加分，不再无条件置顶
        —— 之前的写法让"PREFER 主机上的死源"排在"真能播的源"前面，用户得一直往下切。
 22. 只依赖本文件，不需要任何额外的配置文件。
+23. 2026-11-25：用户说"我不看 CCTV5+"。**不是要删掉这个台** —— 公共仓库里别人在看，
+    所以 5+ 照常输出、照常测活，只是不为它做额外优化。这一天真正改的是串台：
+    a) `_PLUS_TOK` + 主流程 2.5 步：地址自证是 5+ 的（cctv5p / cctv5plus / cctv5+），
+       只允许留在 CCTV5+ 名下，别的台一律不认。这就是"点 CCTV5 播出 5+ 画面"
+       的来源 —— 老代码把 5p 和 5 都算成 5，于是 5+ 的地址合法混进了 CCTV5 的线路。
+    b) canon() 补 `P` 分支：`cctv5p` 以前被解析成 CCTV5（台名这一侧的同一条漏洞）。
+    5+ 自己的线路一条没动，台也还在。
 """
 
 import os
@@ -240,6 +247,14 @@ TRUST_OK = 3               # 可信度 <= 3 的上游：这次测不通也保留
 WEAK_TRUST = 6             # >= 这个可信度算"弱源"，只在前两级都拿不到时才用
 # 通过校验的频道占比低于这个值只报警、不中止（写出去的都是验证过的，安全）
 MIN_COVERAGE = float(os.environ.get("MIN_COVERAGE", "0.5"))
+
+# 关于 CCTV5+（体育赛事）：用户 2026-11-25 说过"我不看 CCTV5+"。
+#
+# 这句话的意思是**不用为它花力气**，不是把它删掉 —— 这是个公共仓库，别的使用者在看。
+# 所以这里不做任何整台剔除，5+ 照常输出、照常测活，只是它排在 CCTV5 后面，
+# 用户自己不点就行。真正需要保证的只有一条：5+ 的地址不许挂到别的台名下
+# （否则点 CCTV5 会播出 5+ 的画面），见下面 _PLUS_TOK 那一步。
+
 # 已知会"串台"或**根本连不上**的主机，填域名（子串匹配）即可永久拉黑。
 #
 # 下面这批是 2026-11-24 在用户实际网络（深圳）上逐个实测出来的：同一批主机在
@@ -324,6 +339,22 @@ PREFER_HOSTS = (
     "english-livetx.cgtn.com",
 )
 
+# 2026-12-19 央视分流：独立于 124.165.251.82 / 222.169.85.8 的运营商源。
+# 背景：用户反馈央视台中午也卡、切第 3 条（kankanlive）也卡甚至播不出。
+# 根因是 CCTV1~17 的线路几乎全压在 124.165 / 222.169 这两个**同源** IP 上
+# （同一套 txiptv 系统），换线路等于没换。这两套移动 IPTV 源是不同运营商出口：
+#   39.134.65.106          移动 IPTV 聚合出口，一个 IP 按 PLTV ID 分发 17 个央视台
+#   39.135.133/135.x       移动 OTT（ottrrs.hl.chinamobile.com），一台一个独立 IP
+# 它们本来就在 suxuang/myIPTV 上游列表里，但 CI 在境外测不通 → 被当成死源过滤掉。
+# 这里单独标记：测不通也保留（跟可信源同等待遇），排在两个拥堵 IP 之后作备用线路。
+# 注意：这是"照用户国内网络判断"的源，CI 无法验证；是否真能播由用户电视实测。
+ALT_HOSTS = (
+    "39.134.65.106",
+    "39.135.133.",
+    "39.135.135.",
+    "chinamobile.com",
+)
+
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 _BRACKET = re.compile(r"[\[【(（][^\]】)）]*[\]】)）]")
 _LINE_NO = re.compile(r"(线路|备用|源)\s*\d+")
@@ -337,6 +368,8 @@ _CCTV_NUM = re.compile(r"cctv[\-_ ]?(\d{1,2})", re.I)
 # `http://xxx/tv/migu.php?id=cctv5p` 这种把台号放在 query 里的地址等于没校验，
 # 于是"标着 CCTV1、实际是 5+"的源被原样放行 —— 点 CCTV1 播出 5+ 就是这条路径。
 _CCTV_TOK = re.compile(r"cctv[\-_ ]?(?:plus)?(\d{1,2})(?![0-9])", re.I)
+# 地址自证是"5+"（体育赛事频道）的三种写法：cctv5p / cctv5plus / cctv5+，也认 cctv-5-plus
+_PLUS_TOK = re.compile(r"cctv[\-_ ]?5[\-_ ]?(?:\+|plus|p)(?![0-9])", re.I)
 # 运营商常见的 tsfile 编号：/tsfile/live/0003_1.m3u8 → 3
 _TS_NUM = re.compile(r"(?:live|tsfile)[/_]0*(\d{1,2})_\d", re.I)
 
@@ -382,6 +415,13 @@ def is_preferred(url):
     """这条地址的主机是不是实测能连上的（见 PREFER_HOSTS）。"""
     h = host_of(url)
     return bool(h) and any(h == p or h.endswith("." + p) or p in h for p in PREFER_HOSTS)
+
+
+def is_alt(url):
+    """央视独立分流源（移动 IPTV，见 ALT_HOSTS）—— 与两个拥堵 IP 不同源。"""
+    h = host_of(url)
+    return bool(h) and any(h == p or h.endswith("." + p) or h.startswith(p) or p in h
+                           for p in ALT_HOSTS)
 
 _CN2CCTV = [
     ("体育赛事", "5+"),
@@ -432,7 +472,10 @@ def canon(name):
         return ""
 
     up = s.upper()
-    m = re.match(r"^CCTV(\d{1,2})(\+|PLUS)?", up)
+    # 5+ 的三种写法都要认：CCTV5+ / CCTV5PLUS / CCTV5P。
+    # 少了 `P` 这一支，"CCTV5P" 会被解析成 CCTV5 —— 上游把 5+ 写成 cctv5p 的地方
+    # 很多（migu.php?id=cctv5p 就是），那些源会静悄悄地混进 CCTV5 的线路里。
+    m = re.match(r"^CCTV(\d{1,2})(\+|PLUS|P)?(?![A-Z0-9])", up)
     if m:
         # CCTV-4欧洲 / CCTV-4美洲 是海外版，内容跟国内 CCTV4 不是一路，必须分开
         tail = up[m.end():]
@@ -775,6 +818,13 @@ def score(entry):
     if entry.get("local_ok"):
         return (-2, int(entry.get("tpl") or 0) * 100 + sub)
 
+    # 2026-12-19 央视分流：移动 IPTV 独立源紧随两个拥堵 IP 之后（第 3、4 线路）。
+    # 用 (-2, 1000+) 保证：仍在 local_ok 之后（默认第一条不变），但排在所有 live/
+    # rawts/未验证源之前 —— 用户切一次线路就能换到完全不同源的线路。
+    # 注意这里不覆盖 dead：死源在下面的选线过滤里会被剔除，进不了线路。
+    if is_alt(entry["url"]):
+        return (-2, 1000 + sub)
+
     if st == "live":
         tier = -1 if pref else (0 if trusted else 1)
     elif st == "rawts":
@@ -1030,6 +1080,24 @@ def main():
         log(f"[标签冲突] {len(conflict)} 个地址被贴上多个台名："
             f"{len(winner)} 个按地址内台号归位，丢弃 {dropped} 条错标")
 
+    # 2.5) 5+ 的地址只允许挂在 CCTV5+ 名下。
+    #
+    #      为什么需要这一步：url_ch_nums 有意把 5p 和 5 都算成 5（否则 5+ 的源会被
+    #      "台号不符"误杀）。副作用是 `.../cctv5p.m3u8` 也能合法挂在 CCTV5 名下 ——
+    #      用户点 CCTV5、播出来是 5+（体育赛事）就是这么来的。
+    #      所以这里只做一件事：**地址自证是 5+ 的，不许留在别的台里**。
+    #      这不是删 5+ —— 5+ 自己的线路一条不动，只是不再串到隔壁台。
+    n_plus = 0
+    kept = []
+    for e in entries:
+        if e["ch"] != "CCTV5+" and _PLUS_TOK.search(unquote(e["url"])):
+            n_plus += 1
+            continue
+        kept.append(e)
+    entries = kept
+    if n_plus:
+        log(f"[串台] 丢弃 {n_plus} 条挂在别的台名下的 5+ 地址（5+ 自身线路不受影响）")
+
     # 3) 地址里的台号与标签不符 → 丢弃。这是"点 CCTV1 播出 CCTV5+"的直接防线：
     #    台号可能写在 path（/cctv1/index.m3u8、/tsfile/live/0001_1.m3u8），
     #    也可能写在 query（migu.php?id=cctv5p）。只扫 path 会漏掉后者。
@@ -1146,6 +1214,9 @@ def main():
                 c for c in d["cands"]
                 if c["state"] in ("live", "rawts")
                 or (c["state"] == "unverified" and is_preferred(c["url"]))
+                # 2026-12-19：央视独立分流源（移动 IPTV）CI 在境外测不通也保留。
+                # 这是照用户国内网络判断的备用线路，不能因境外误判被丢掉。
+                or (c["state"] == "unverified" and is_alt(c["url"]))
             ]
             cands = cands[:MAX_LINES_MAIN]
         else:
