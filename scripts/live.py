@@ -376,6 +376,45 @@ TEST_HOSTS = (
     "43.251.226.89",
 )
 
+# 2026-12-19 用户浏览器实测能播、且流畅的源 —— 这是可信度最高的一档。
+#
+# 为什么单独开这个清单：用户在自己电脑浏览器直接打开这些地址就能流畅播放，
+# 这比跑测机（GitHub 境外）的测活结论可靠得多 —— 后者只会把国内源判成"测不通"。
+# 所以这批源**不参与测活、不参与终审**，直接按台名置顶写进配置，保证第 1 条就是
+# 用户亲眼验证过能播的。之前加的 TEST_HOSTS 是"没验证过、交用户去试"的，和这里
+# 的"已验证能播"是两回事，别混。
+#
+# 维护方式（用户原话："后面找到新地址，直接输入浏览器就能验证了"）：
+#   1. 在电脑浏览器打开候选地址，能流畅播放；
+#   2. 往下面加一行 ("频道名", "地址")；
+#   3. 提交后 CI 自动生效。不用管测活，也不用改别的地方。
+# 注意：一条地址只认一个台名；发现串台就删掉对应行。
+BROWSER_OK_SOURCES = (
+    # —— gaoyitv.6600.org：四川电信，一套编号 0001~0016 = CCTV1~16，2026-12-19 逐条验过 ——
+    ("CCTV1",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0001_1.m3u8"),
+    ("CCTV2",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0002_1.m3u8"),
+    ("CCTV3",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0003_1.m3u8"),
+    ("CCTV4",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0004_1.m3u8"),
+    ("CCTV5",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0005_1.m3u8"),
+    ("CCTV6",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0006_1.m3u8"),
+    ("CCTV7",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0007_1.m3u8"),
+    ("CCTV8",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0008_1.m3u8"),
+    ("CCTV9",  "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0009_1.m3u8"),
+    ("CCTV10", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0010_1.m3u8"),
+    ("CCTV11", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0011_1.m3u8"),
+    ("CCTV12", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0012_1.m3u8"),
+    ("CCTV13", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0013_1.m3u8"),
+    ("CCTV14", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0014_1.m3u8"),
+    ("CCTV15", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0015_1.m3u8"),
+    ("CCTV16", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0016_1.m3u8"),
+    # —— 用户另外找的、不同运营商出口（多一条线路就多一个备份）——
+    ("CCTV2",  "http://120.70.60.179:9901/tsfile/live/1014_1.m3u8"),
+    ("CCTV10", "http://120.198.95.220:9901/tsfile/live/1025_1.m3u8?key=txiptv&playlive=1&down=1"),
+    ("CCTV13", "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8"),
+    # 用户原清单里的 CCTV15 http://107.150.60.122/live/cctv15hd.m3u8 没收录：
+    # 该 IP 在美国（Nocix）且当前返回 404，已用上面 gaoyitv 的 0015 代替。
+)
+
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 _BRACKET = re.compile(r"[\[【(（][^\]】)）]*[\]】)）]")
 _LINE_NO = re.compile(r"(线路|备用|源)\s*\d+")
@@ -840,9 +879,11 @@ def score(entry):
     # 同一轮里，PREFER 主机排在前面（它是照着用户实际网络测出来的）。
     pref = is_preferred(entry["url"])
 
-    # 编号模板源（在这台机器上验过切片是真 TS）：永远排最前。
-    # CI 在境外测不通它们，但那不代表用户家里播不了 —— 反而是反过来才对。
-    # tpl 小的优先（124.165 全编号都好，排在只有部分编号好的 222.169 之前）。
+    # 2026-12-19 用户浏览器实测源：最高档，永远第 1 条。
+    # 这些地址由用户在自己电脑浏览器打开验证过"流畅、不卡"，比任何脚本测活都准。
+    # 同一台有多条时按清单里的先后顺序排（清单里 gaoyitv 一套在前）。
+    if entry.get("browser_ok"):
+        return (-3, int(entry.get("bok_rank") or 0))
     if entry.get("local_ok"):
         return (-2, int(entry.get("tpl") or 0) * 100 + sub)
 
@@ -1162,6 +1203,22 @@ def main():
         for s in samples:
             log(f"    {s}")
 
+    # 3.5) 注入用户浏览器实测能播的源（BROWSER_OK_SOURCES）。
+    # 放在台号校验之后：这批地址是用户肉眼验证过的，不能再被任何自动校验丢掉。
+    # browser_ok=True 的条目后面会跳过测活/终审，直接置顶。
+    n_bok = 0
+    for nm, url in BROWSER_OK_SOURCES:
+        ch = canon(nm)
+        if not ch or not url:
+            continue
+        entries.append({
+            "name": nm, "tvg_id": "", "logo": "", "url": url,
+            "trust": 1, "ch": ch, "ch_hint": 0,
+            "browser_ok": True, "state": "browser_ok", "bok_rank": n_bok,
+        })
+        n_bok += 1
+    log(f"[浏览器实测] 注入 {n_bok} 条用户验证能播的源（置顶、不参与境外测活）")
+
     # 4) 按频道聚合并裁剪候选。候选数分级：央视给最多名额，因为免费源里它们
     #    最容易被 rtp 组播和境外灰产源占坑，得多试几条才有一条真的
     by_ch = {}
@@ -1185,7 +1242,10 @@ def main():
     log(f"[频道] 归并后 {len(by_ch)} 个，待测候选 {sum(len(d['cands']) for d in by_ch.values())} 条")
 
     # 5) 并发测活（只测候选，不测全网）
-    tasks = [(d, c) for d in by_ch.values() for c in d["cands"]]
+    # 浏览器实测源不测：CI 在境外，测它们只会得到"测不通"并误杀。
+    # 用户已经用自己的浏览器验证过能播，这里直接保留 browser_ok 状态。
+    tasks = [(d, c) for d in by_ch.values() for c in d["cands"]
+             if not c.get("browser_ok")]
     log(f"[候选] {len(tasks)} 条待测")
     if tasks:
         done = 0
@@ -1247,7 +1307,8 @@ def main():
         if is_main_ch(ch):
             cands = [
                 c for c in d["cands"]
-                if c["state"] in ("live", "rawts")
+                if c.get("browser_ok")   # 用户浏览器验证能播，无条件进
+                or c["state"] in ("live", "rawts")
                 or (c["state"] == "unverified" and is_preferred(c["url"]))
                 # 2026-12-19：央视独立分流源（移动 IPTV）CI 在境外测不通也保留。
                 # 这是照用户国内网络判断的备用线路，不能因境外误判被丢掉。
