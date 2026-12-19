@@ -10,7 +10,7 @@ CCTV2,http://175.8.28.207:9999/tsfile/live/0002_1.m3u8
 CCTV2,http://112.27.235.94:8000/hls/2/index.m3u8
 CCTV2,http://43.251.226.89:8080/play/2.m3u8
 CCTV2,http://222.169.85.8:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
-CCTV2,http://39.134.65.106/PLTV/88888888/224/3221226079/1.m3u8
+CCTV2,http://gaoyitv.6600.org:9901/tsfile/live/faacts/0003_1.m3u8
 CCTV3,http://124.165.251.82:85/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV3,http://175.8.28.207:9999/tsfile/live/0003_1.m3u8
 CCTV3,http://101.35.240.114:88/live.php?id=CCTV3
