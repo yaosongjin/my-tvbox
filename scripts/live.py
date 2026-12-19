@@ -1,6 +1,3 @@
-我的资料
-
-
 # -*- coding: utf-8 -*-
 """
 live.py —— 生成影视仓 / TVBox 用的直播源（live.txt 主输出 + live.m3u 兼容）
@@ -1364,7 +1361,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main() or 0)
-Ln 8, Col 1
-行 1363
-Python
-只读
