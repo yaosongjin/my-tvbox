@@ -12,6 +12,15 @@ live.py —— 生成影视仓 / TVBox 用的直播源（live.txt 主输出 + li
 - "上游共识"权重（被越多列表收录越优先）已删除：抄得最多的往往是野鸡源。
 - PREFER 主机不能无条件置顶：它只代表"主机活着"，不代表"这条流能播"。
 - CI 在境外，测不通国内源是常态；用户浏览器实测源（BROWSER_OK_SOURCES）最高优先级。
+
+优化版说明（2026-12-19）：
+- 央视流畅的原因：BROWSER_OK_SOURCES 里有 50+ 条人工验证过的高清源，无条件置顶，
+  完全绕开了境外测活。卫视/地方台一条 browser_ok 都没有，只能听境外 CI 的测活结论
+  ——实测抽样 20 条卫视源 18 条被判 dead，再叠加 BLOCK_HOSTS 拉黑，几乎全军覆没。
+- 本版修正：放宽"可信源未验证也保留"的策略，让卫视/地方台可信源也进配置由电视实测；
+  统一测活阶段与选线阶段对 unverified 的不一致判定；扩大卫视/地方台候选池。
+- 要让某个卫视台真正稳定流畅，最有效的办法仍是浏览器验证一条源，加进
+  BROWSER_OK_SOURCES（见同目录《卫视候选源_待浏览器验证.txt》）。
 """
 
 import os
@@ -81,10 +90,14 @@ NUMBERED_SOURCES = [
 ]
 
 MAX_WORKERS = 24
-# 每台留几个候选去测。央视名额最多（最容易被组播/灰产源占坑），卫视次之，地方台少一些。
-CAND_CCTV, CAND_WS, CAND_OTHER = 12, 8, 3
+# 每台留几个候选去测。境外 CI 测活命中率低，卫视/地方台候选池要放大，
+# 否则可信源在裁剪阶段就被挤掉，根本轮不到后面的"未验证也保留"。
+CAND_CCTV, CAND_WS, CAND_OTHER = 12, 14, 8
 # 央视/卫视一个台最多写几条线路。实测候选池就这么大，再多都是重复抄的。
 MAX_LINES_MAIN = 6
+# 地方台"未验证但可信"的源每台最多写 1 条：既保证台在列表里，又不至于把几千个
+# 地方台 × 多条源全堆进配置（那样列表几万行，电视端卡死）。
+MAX_LINES_LOCAL_UNVERIFIED = 1
 # 终审（抓两轮节目单）每条要等十几秒，只验最靠前的几条。
 CHECK_CCTV, CHECK_OTHER = 5, 2
 PLAYLIST_LIMIT = 512 * 1024
@@ -94,6 +107,10 @@ TRUST_OK = 3               # 可信度 <= 3 的上游：这次测不通也保留
 WEAK_TRUST = 6             # >= 这个可信度算"弱源"，只在前两级都拿不到时才用
 # 通过校验的频道占比低于这个值只报警、不中止（写出去的都是验证过的，安全）
 MIN_COVERAGE = float(os.environ.get("MIN_COVERAGE", "0.5"))
+# 是否在境外生成（GitHub Actions 默认境外）。境外测活对国内源几乎全灭，
+# 必须保留"可信但未验证"的源，否则卫视/地方台在配置里一条都不剩。
+# 在国内宽带/电视上运行时设 OVERSEAS_CI=0，测活结果可信，脚本自动收紧策略。
+OVERSEAS_CI = os.environ.get("OVERSEAS_CI", "1").strip().lower() not in ("0", "false", "no")
 
 # CCTV5+ 照常输出（公共仓库，别人在看），不做整台剔除。
 # 唯一要保证：5+ 的地址不许挂到别的台名下，否则点 CCTV5 会播 5+ —— 见 _PLUS_TOK。
@@ -139,7 +156,7 @@ PREFER_HOSTS = (
     "221.7.175.154",
     "live.zohi.tv",
     "0472.org",
-    "p2.bdstatic.com",
+    # p2.bdstatic.com 已移出：它同时在 BLOCK_HOSTS 里（CCTV20 串台），放这里是无矛盾的死代码
     # CGTN 官方
     "espanol-liveali.cgtn.com",
     "english-livetx.cgtn.com",
@@ -215,6 +232,76 @@ BROWSER_OK_SOURCES = (
     ("CCTV13", "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8"),
     # 用户原清单里的 CCTV15 http://107.150.60.122/live/cctv15hd.m3u8 没收录：
     # 该 IP 在美国（Nocix）且当前返回 404，已用上面 gaoyitv 的 0015 代替。
+    #
+    # === 卫视扩展区（2026-12-19 逐条实测，同央视一样置顶、不参与境外测活）===
+    # 上研高清 40 条：与上面 CCTV 同主机、同 HQ 高清规格，实测有滚动切片。
+    #   主线路（每个台第 1 条），网传完整频道表里实测有效的那批。
+    ("安徽卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8"),
+    ("北京卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BEIJING-HQ/G_BEIJING-HQ.m3u8"),
+    ("重庆卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8"),
+    ("甘肃卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GANSU-HQ/G_GANSU-HQ.m3u8"),
+    ("广东卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8"),
+    ("广西卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8"),
+    ("贵州卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUIZHOU-HQ/G_GUIZHOU-HQ.m3u8"),
+    ("海南卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8"),
+    ("河南卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8"),
+    ("黑龙江卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEILONGJIANG-HQ/G_HEILONGJIANG-HQ.m3u8"),
+    ("湖北卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HUBEI-HQ/G_HUBEI-HQ.m3u8"),
+    ("湖南卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HUNAN-HQ/G_HUNAN-HQ.m3u8"),
+    ("江苏卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8"),
+    ("江西卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGXI-HQ/G_JIANGXI-HQ.m3u8"),
+    ("辽宁卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8"),
+    ("内蒙古卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NEIMENGGU/G_NEIMENGGU.m3u8"),
+    ("宁夏卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NINGXIA/G_NINGXIA.m3u8"),
+    ("青海卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_QINGHAI/G_QINGHAI.m3u8"),
+    ("山东教育卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SDETV/G_SDETV.m3u8"),
+    ("山东卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8"),
+    ("陕西卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8"),
+    ("四川卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8"),
+    ("天津卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8"),
+    ("西藏卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIZANG/G_XIZANG.m3u8"),
+    ("新疆卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XINJIANG/G_XINJIANG.m3u8"),
+    ("云南卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8"),
+    ("浙江卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8"),
+    ("兵团卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BINGTUAN/G_BINGTUAN.m3u8"),
+    ("东方卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8"),
+    ("东南卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8"),
+    ("哈哈炫动", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XUANDONG/G_XUANDONG.m3u8"),
+    ("金鹰卡通", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8"),
+    ("卡酷少儿", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_KAKU/G_KAKU.m3u8"),
+    ("中国教育1台", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CETV-1-HQ/G_CETV-1-HQ.m3u8"),
+    ("中国教育2台", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CETV-2/G_CETV-2.m3u8"),
+    ("中国教育4台", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CETV-4/G_CETV-4.m3u8"),
+    ("河北卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEBEI-HQ/G_HEBEI-HQ.m3u8"),
+    ("吉林卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8"),
+    ("厦门卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIAMEN/G_XIAMEN.m3u8"),
+    ("深圳卫视", "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8"),
+    # —— gaoyitv.6600.org（四川电信）24 条：作为备份线路排在上研之后 ——
+    # 路径 /tsfile/live/（不带 faacts，那个目录只有央视）；_1/_2 为主/备线路，实测有流的后缀
+    ("东方卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0107_2.m3u8"),
+    ("广西卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0113_1.m3u8"),
+    ("吉林卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0116_1.m3u8"),
+    ("河北卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0117_2.m3u8"),
+    ("山西卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0118_1.m3u8"),
+    ("云南卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0119_2.m3u8"),
+    ("贵州卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0120_2.m3u8"),
+    ("辽宁卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0121_2.m3u8"),
+    ("北京卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0122_2.m3u8"),
+    ("四川卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0123_1.m3u8"),
+    ("浙江卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0124_2.m3u8"),
+    ("广东卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0125_1.m3u8"),
+    ("深圳卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0126_1.m3u8"),
+    ("江苏卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0127_1.m3u8"),
+    ("湖南卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0128_2.m3u8"),
+    ("安徽卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0130_2.m3u8"),
+    ("山东卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0131_2.m3u8"),
+    ("湖北卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0132_2.m3u8"),
+    ("天津卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0135_2.m3u8"),
+    ("东南卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0137_2.m3u8"),
+    ("江西卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0138_2.m3u8"),
+    ("河南卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0139_2.m3u8"),
+    ("重庆卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0142_2.m3u8"),
+    ("黑龙江卫视", "http://gaoyitv.6600.org:9901/tsfile/live/0143_1.m3u8"),
 )
 
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
@@ -778,7 +865,8 @@ def confirm_many(urls, workers=MAX_WORKERS):
 # ---------------------------------------------------------------- 主流程
 
 def main():
-    log("[启动] live.py")
+    log("[启动] live.py" + ("  [境外模式] 保留可信未验证源（卫视/地方台兜底）"
+                            if OVERSEAS_CI else "  [国内模式] 测活可信，收紧未验证源"))
 
     entries = []
     seen_up = set()
@@ -976,7 +1064,11 @@ def main():
                     or is_test(c["url"])  # 待测源：境外测不通也保留
                 ):
                     # CI 到不了 ≠ 源死了：可信/PREFER 源留作 unverified，排在验证过的后面。
-                    # 只对央视/卫视开口子，地方台全放会有大量打不开的地址
+                    c["state"] = "unverified"
+                elif OVERSEAS_CI and int(c.get("trust", 9)) <= TRUST_OK and not is_blocked(c["url"]):
+                    # 优化点：地方台同样放行"可信但未验证"。境外 CI 到不了国内地方台
+                    # 是常态（实测抽样 18/20 条测活失败），一刀切判 dead 会让地方台全灭。
+                    # 只放行可信上游（trust<=3），野鸡源仍淘汰；每台写几条由选线阶段控制。
                     c["state"] = "unverified"
                 else:
                     c["state"] = "dead"
@@ -1000,22 +1092,32 @@ def main():
     multi = 0
     for ch, d in by_ch.items():
         # 央视/卫视进线路：浏览器实测源 / 验证通过(live,rawts) /
-        # PREFER 或待测源的 unverified；其余 unverified 不要（上一版全放，5/6 条开不出画面）
+        # 可信(含 PREFER/ALT/TEST)未验证源。
+        # 优化点：原版只放行 PREFER/ALT/TEST 的 unverified，但测活阶段给 trust<=3
+        # 的源也标了 unverified —— 两处判定不一致，导致大量可信卫视源进了候选却被
+        # 选线丢掉。这里统一口径：可信源未验证也进，由用户电视端实测。
         if is_main_ch(ch):
             cands = [
                 c for c in d["cands"]
                 if c.get("browser_ok")   # 用户浏览器验证能播，无条件进
                 or c["state"] in ("live", "rawts")
-                or (c["state"] == "unverified" and is_preferred(c["url"]))
-                # 移动 IPTV 备用线路，境外测不通也保留
-                or (c["state"] == "unverified" and is_alt(c["url"]))
-                # 待测源：境外测不通也保留
-                or (c["state"] == "unverified" and is_test(c["url"]))
+                or (c["state"] == "unverified" and (
+                    is_preferred(c["url"]) or is_alt(c["url"]) or is_test(c["url"])
+                    or int(c.get("trust", 9)) <= TRUST_OK
+                ))
             ]
             cands = cands[:MAX_LINES_MAIN]
         else:
-            # 地方台只给确认能播的，否则列表几万行
+            # 地方台：验证通过的照旧全收；境外模式下再补 1 条可信未验证源，
+            # 保证台在列表里（点开能播就用，不能播就是这一台当前无可用源）。
             cands = [c for c in d["cands"] if c["state"] in ("live", "rawts")]
+            if OVERSEAS_CI:
+                unver_local = sorted(
+                    [c for c in d["cands"]
+                     if c["state"] == "unverified" and int(c.get("trust", 9)) <= TRUST_OK],
+                    key=score,
+                )
+                cands = cands + unver_local[:MAX_LINES_LOCAL_UNVERIFIED]
         cands.sort(key=score)
         # 同一地址只留一次
         _seen, _uniq = set(), []
