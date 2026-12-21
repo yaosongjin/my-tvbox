@@ -50,24 +50,12 @@ UA = (
 )
 HEADERS = {"User-Agent": UA, "Accept": "*/*"}
 
-# (上游地址, 可信度) 数字越小越可靠。多挂几个源，任何一个挂掉都不该让整组频道消失。
-UPSTREAMS = [
-    # 国内维护、IPv4 单播列表，优先用
-    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", 1),
-    ("https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u", 1),
-    ("https://raw.githubusercontent.com/wwb521/live/main/tv.m3u", 1),
-    ("https://cdn.jsdelivr.net/gh/wwb521/live@main/tv.m3u", 1),
-    ("https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u", 2),
-    ("https://cdn.jsdelivr.net/gh/YueChan/Live@main/IPTV.m3u", 2),
-    ("https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u", 3),
-    ("https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u", 3),
-    # 同一维护者的其他集合，与 ipv4.m3u 重合度不高。不挂 jsdelivr 镜像：同一份内容拉两遍没有意义。
-    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/榴芒电视.txt", 1),
-    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/移动IPTV.m3u", 1),
-    ("https://raw.githubusercontent.com/wwb521/live/main/tv.txt", 1),
-    # 社区爬的，贴错标签比例高，只当最后手段
-    ("https://iptv-org.github.io/iptv/countries/cn.m3u", 6),
-]
+# 公开聚合上游已全部移除（2026-12-21）。实测 suxuang/ipv4 拉回 1226 条，
+# 归一化后只有 21 个台有可用源、623 个台无源，且对央视线路数零贡献：
+# CCTV1/5/13 有上游和没上游都是 4 条 —— 台全靠下面的 BROWSER_OK_SOURCES
+# （用户浏览器实测能播）+ NUMBERED_SOURCES（编号模板）。留着只会拖慢测活、污染列表。
+# 要重新启用，按 (地址, 可信度) 往这里加即可，拉取/解析逻辑都保留着。
+UPSTREAMS = []
 
 # 编号模板源：(地址模板 % 台号, 适用台号)。运营商 CDN 常见 `.../tsfile/live/0005_1.m3u8`
 # 这种编号即台号的路径；上游只零星收录，这里按台号直接生成。实测 0001~0015 返回真 TS
