@@ -126,9 +126,6 @@ PREFER_HOSTS = (
     "play.kankanlive.com",
     # 广电 / 运营商正规 CDN
     "event.pull.hebtv.com",
-    "ali-m-l.cztv.com",
-    "ali-xwl.cztv.com",
-    "l.cztvcloud.com",
     "bp-resource-dfl.bestv.cn",
     "idclive.hljtv.com",
     "hlsal-ldvt.qing.mgtv.com",
@@ -198,12 +195,6 @@ BROWSER_OK_SOURCES = (
     ("CCTV14", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0014_1.m3u8"),
     ("CCTV15", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0015_1.m3u8"),
     ("CCTV16", "http://gaoyitv.6600.org:9901/tsfile/live/faacts/0016_1.m3u8"),
-    # —— 用户另外找的、不同运营商出口（多一条线路就多一个备份）——
-    ("CCTV2",  "http://120.70.60.179:9901/tsfile/live/1014_1.m3u8"),
-    ("CCTV10", "http://120.198.95.220:9901/tsfile/live/1025_1.m3u8?key=txiptv&playlive=1&down=1"),
-    ("CCTV13", "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8"),
-    # 用户原清单里的 CCTV15 http://107.150.60.122/live/cctv15hd.m3u8 没收录：
-    # 该 IP 在美国（Nocix）且当前返回 404，已用上面 gaoyitv 的 0015 代替。
 )
 
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
@@ -214,7 +205,6 @@ _QUALITY = re.compile(
     r"H\.?265|HEVC|AVC|50FPS|60FPS|30FPS|25FPS)",
     re.I,
 )
-_CCTV_NUM = re.compile(r"cctv[\-_ ]?(\d{1,2})", re.I)
 # 扫整条地址（含 query）的 CCTV 台号。只扫 path 会漏掉 migu.php?id=cctv5p 这类地址，
 # 导致"标 CCTV1 实际播 5+"的源被放行。
 _CCTV_TOK = re.compile(r"cctv[\-_ ]?(?:plus)?(\d{1,2})(?![0-9])", re.I)
@@ -430,7 +420,7 @@ def clean_url(u):
 
 
 def parse(text):
-    """解析 m3u 或 TVBox 风格 TXT，统一成 [{name, tvg_id, logo, url}]。
+    """解析 m3u 或 TVBox 风格 TXT，统一成 [{name, logo, url}]。
     两种格式都要认 —— 上游里一半是 TXT，只认 m3u 会白白丢掉上百条央视候选。"""
     out = []
     if "#EXTINF" in text:
@@ -445,7 +435,6 @@ def parse(text):
                 name = (attrs.get("tvg-name") or tail or "").strip()
                 cur = {
                     "name": name,
-                    "tvg_id": (attrs.get("tvg-id") or "").strip(),
                     "logo": (attrs.get("tvg-logo") or "").strip(),
                 }
             elif line.startswith("#"):
@@ -471,7 +460,7 @@ def parse(text):
             u = clean_url(u.strip())
             if not u.lower().startswith(("http://", "https://")):
                 continue
-            out.append({"name": name, "tvg_id": "", "logo": "", "url": u})
+            out.append({"name": name, "logo": "", "url": u})
     return out
 
 
@@ -796,7 +785,7 @@ def main():
     for ti, (tpl, nums) in enumerate(NUMBERED_SOURCES):
         for n in nums:
             entries.append({
-                "name": f"CCTV{n}", "tvg_id": "", "logo": "",
+                "name": f"CCTV{n}", "logo": "",
                 "url": tpl % n, "trust": 1,
                 # local_ok：本机抓过切片、确认真 TS；CI 测不通不代表用户家里播不了
                 "local_ok": True, "tpl": ti,
@@ -903,7 +892,7 @@ def main():
         if not ch or not url:
             continue
         entries.append({
-            "name": nm, "tvg_id": "", "logo": "", "url": url,
+            "name": nm, "logo": "", "url": url,
             "trust": 1, "ch": ch, "ch_hint": 0,
             "browser_ok": True, "state": "browser_ok", "bok_rank": n_bok,
         })
