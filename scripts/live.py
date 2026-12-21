@@ -50,12 +50,27 @@ UA = (
 )
 HEADERS = {"User-Agent": UA, "Accept": "*/*"}
 
-# 公开聚合上游已全部移除（2026-12-21）。实测 suxuang/ipv4 拉回 1226 条，
-# 归一化后只有 21 个台有可用源、623 个台无源，且对央视线路数零贡献：
-# CCTV1/5/13 有上游和没上游都是 4 条 —— 台全靠下面的 BROWSER_OK_SOURCES
-# （用户浏览器实测能播）+ NUMBERED_SOURCES（编号模板）。留着只会拖慢测活、污染列表。
-# 要重新启用，按 (地址, 可信度) 往这里加即可，拉取/解析逻辑都保留着。
-UPSTREAMS = []
+# 公开聚合上游：央视靠下面的 BROWSER_OK_SOURCES / NUMBERED_SOURCES 已够用，
+# 这里主要是给卫视和地方台提供来源（BROWSER_OK 清单里全是央视，没有地方台）。
+# 实测下来上游大部分源测不活，但境外 CI 测不通 ≠ 家里播不了，可信列表的台会保留。
+# 曾试过全部删掉，结果卫视/地方台一个不剩，已恢复。
+UPSTREAMS = [
+    # 国内维护、IPv4 单播列表，优先用
+    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", 1),
+    ("https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u", 1),
+    ("https://raw.githubusercontent.com/wwb521/live/main/tv.m3u", 1),
+    ("https://cdn.jsdelivr.net/gh/wwb521/live@main/tv.m3u", 1),
+    ("https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u", 2),
+    ("https://cdn.jsdelivr.net/gh/YueChan/Live@main/IPTV.m3u", 2),
+    ("https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u", 3),
+    ("https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u", 3),
+    # 同一维护者的其他集合，与 ipv4.m3u 重合度不高
+    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/榴芒电视.txt", 1),
+    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/移动IPTV.m3u", 1),
+    ("https://raw.githubusercontent.com/wwb521/live/main/tv.txt", 1),
+    # 社区爬的，贴错标签比例高，只当最后手段
+    ("https://iptv-org.github.io/iptv/countries/cn.m3u", 6),
+]
 
 # 编号模板源：(地址模板 % 台号, 适用台号)。运营商 CDN 常见 `.../tsfile/live/0005_1.m3u8`
 # 这种编号即台号的路径；上游只零星收录，这里按台号直接生成。实测 0001~0015 返回真 TS
